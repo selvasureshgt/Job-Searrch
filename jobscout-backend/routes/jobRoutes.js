@@ -53,23 +53,34 @@ router.get('/saved', protect, async (req, res, next) => {
     const { PrismaClient } = require('@prisma/client');
     const prisma = new PrismaClient();
     const savedJobs = await prisma.savedJob.findMany({
-      where: { userId: req.user.id }
+      where: { userId: req.user.id },
+      orderBy: { savedAt: 'desc' }
     });
-    res.json(savedJobs);
+    
+    // Map 'url' to 'applyUrl' so frontend JobCard works properly
+    const formattedJobs = savedJobs.map(job => ({
+      ...job,
+      applyUrl: job.url
+    }));
+    
+    res.json({ success: true, data: formattedJobs });
   } catch (error) {
     next(error);
   }
 });
 
-router.post('/save/:jobId', protect, async (req, res, next) => {
+router.post('/save', protect, async (req, res, next) => {
   try {
     const { PrismaClient } = require('@prisma/client');
     const prisma = new PrismaClient();
-    const { jobId } = req.params;
-    const { title, company, location, url } = req.body;
+    const { jobId, title, company, location, applyUrl, url } = req.body;
+
+    if (!jobId) {
+      return res.status(400).json({ error: 'Job ID is required' });
+    }
 
     const existingJob = await prisma.savedJob.findFirst({
-      where: { userId: req.user.id, jobId }
+      where: { userId: req.user.id, jobId: String(jobId) }
     });
 
     if (existingJob) {
@@ -79,28 +90,28 @@ router.post('/save/:jobId', protect, async (req, res, next) => {
     const savedJob = await prisma.savedJob.create({
       data: {
         userId: req.user.id,
-        jobId,
+        jobId: String(jobId),
         title: title || '',
         company: company || '',
         location: location || '',
-        url: url || ''
+        url: applyUrl || url || ''
       }
     });
 
-    res.status(201).json(savedJob);
+    res.status(201).json({ success: true, data: savedJob });
   } catch (error) {
     next(error);
   }
 });
 
-router.delete('/unsave/:jobId', protect, async (req, res, next) => {
+router.delete('/saved/:id', protect, async (req, res, next) => {
   try {
     const { PrismaClient } = require('@prisma/client');
     const prisma = new PrismaClient();
-    const { jobId } = req.params;
+    const { id } = req.params;
 
     const savedJob = await prisma.savedJob.findFirst({
-      where: { userId: req.user.id, jobId }
+      where: { userId: req.user.id, id }
     });
 
     if (!savedJob) {
@@ -111,7 +122,7 @@ router.delete('/unsave/:jobId', protect, async (req, res, next) => {
       where: { id: savedJob.id }
     });
 
-    res.json({ message: 'Job removed from saved list' });
+    res.json({ success: true, message: 'Job removed from saved list' });
   } catch (error) {
     next(error);
   }
