@@ -11,7 +11,6 @@ import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import JobSearchPage from './pages/JobSearchPage';
 import SavedJobsPage from './pages/SavedJobsPage';
-import ProfilePage from './pages/ProfilePage';
 
 function AppRoutes() {
   const { isAuthenticated } = useAuth();
@@ -31,7 +30,6 @@ function AppRoutes() {
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/search" element={<JobSearchPage />} />
               <Route path="/saved" element={<SavedJobsPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" />} />

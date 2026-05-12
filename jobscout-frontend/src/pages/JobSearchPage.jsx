@@ -27,17 +27,7 @@ const JobSearchPage = () => {
     setSearched(true);
     setError(null);
     
-    // Save to local storage for search history
-    const queryStr = `${role} in ${location}`;
-    try {
-      const existingHistory = JSON.parse(localStorage.getItem('searchHistory') || '[]');
-      if (!existingHistory.includes(queryStr)) {
-        const newHistory = [...existingHistory, queryStr];
-        localStorage.setItem('searchHistory', JSON.stringify(newHistory));
-      }
-    } catch (e) {
-      console.error('Failed to save search history', e);
-    }
+    // Skip local storage tracking since the UI for search history has been removed
     try {
       // Pass role and location directly, matching backend expected req.query
       const res = await api.get('/jobs/search', { params: { role, location } });
@@ -65,26 +55,26 @@ const JobSearchPage = () => {
     <div className="container" style={{ padding: '3rem 1.5rem', minHeight: '100vh' }}>
       
       <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-        <h1 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem', color: 'var(--text-main)', letterSpacing: '-0.025em' }}>
-          Find your next <span style={{ color: 'var(--primary-color)' }}>Dream Job</span>
+        <h1 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem', color: 'black', letterSpacing: '-0.025em' }}>
+          Find your job
         </h1>
-        <p style={{ fontSize: '1.25rem', color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto' }}>
-          Discover thousands of jobs perfectly matched for your skills and career aspirations.
+        <p style={{ fontSize: '1.25rem', color: 'black', maxWidth: '600px', margin: '0 auto', fontWeight: '500' }}>
+          Search job opportunities based on your roles
         </p>
       </div>
 
       <SearchBar onSearch={handleSearch} isLoading={loading} />
 
       {error ? (
-        <div style={{ backgroundColor: '#fee2e2', color: '#b91c1c', padding: '1rem', borderRadius: '12px', textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}>
+        <div style={{ backgroundColor: 'white', color: 'black', border: '2px solid black', padding: '1rem', textAlign: 'center', maxWidth: '800px', margin: '0 auto', fontWeight: 'bold' }}>
           {error}
         </div>
       ) : loading ? (
         <Loader count={6} />
       ) : searched && jobs.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
-          <h3 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--text-main)' }}>No jobs found</h3>
-          <p>We couldn't find any jobs matching your search. Try different keywords or location.</p>
+        <div style={{ textAlign: 'center', padding: '4rem 0', color: 'black' }}>
+          <h3 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'black' }}>No jobs found</h3>
+          <p style={{ fontWeight: '500' }}>We couldn't find any jobs matching your search. Try different keywords or location.</p>
         </div>
       ) : (
         <div className="jobs-grid">

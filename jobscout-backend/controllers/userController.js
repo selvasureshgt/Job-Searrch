@@ -8,7 +8,6 @@ exports.getProfile = async (req, res, next) => {
         id: true,
         name: true,
         email: true,
-        searchHistory: true,
         createdAt: true,
         _count: {
           select: { savedJobs: true }

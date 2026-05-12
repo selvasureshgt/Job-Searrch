@@ -12,11 +12,11 @@ const HomePage = () => {
   return (
     <div className="container" style={{ padding: '3rem 1.5rem', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ textAlign: 'center', marginBottom: '3rem', maxWidth: '800px' }}>
-        <h1 style={{ fontSize: '3.5rem', fontWeight: 800, marginBottom: '1.5rem', color: 'var(--text-main)', letterSpacing: '-0.025em', lineHeight: 1.1 }}>
-          Your Next <span style={{ color: 'var(--primary-color)' }}>Dream Job</span> Is Only A Search Away
+        <h1 style={{ fontSize: '3.5rem', fontWeight: 800, marginBottom: '1.5rem', color: 'black', letterSpacing: '-0.025em', lineHeight: 1.1 }}>
+          Find your job
         </h1>
-        <p style={{ fontSize: '1.25rem', color: 'var(--text-muted)', marginBottom: '2rem' }}>
-          JobScout connects top talent with incredible opportunities. Search thousands of listings to find your perfect fit today.
+        <p style={{ fontSize: '1.25rem', color: 'black', marginBottom: '2rem', fontWeight: '500' }}>
+          Search job opportunities based on your roles
         </p>
       </div>
 

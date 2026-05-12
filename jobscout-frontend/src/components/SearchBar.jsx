@@ -24,8 +24,7 @@ const SearchBar = ({ onSearch, isLoading }) => {
     <div style={{
       background: 'white',
       padding: '1.5rem',
-      borderRadius: '16px',
-      boxShadow: 'var(--shadow-lg)',
+      border: '2px solid black',
       marginBottom: '2rem',
       maxWidth: '800px',
       margin: '0 auto 2rem auto',
@@ -33,9 +32,9 @@ const SearchBar = ({ onSearch, isLoading }) => {
     }}>
       <form onSubmit={handleCustomSubmit} className="flex flex-col md:flex-row gap-4">
         <div className="flex-1 relative">
-          <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 500, marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Role</label>
+          <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 'bold', marginBottom: '0.5rem', color: 'black' }}>Role</label>
           <div className="relative">
-            <Search size={20} style={{ position: 'absolute', top: '50%', left: '12px', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+            <Search size={20} style={{ position: 'absolute', top: '50%', left: '12px', transform: 'translateY(-50%)', color: 'black' }} />
             <input 
               type="text" 
               placeholder="e.g. Frontend Developer" 
@@ -48,9 +47,9 @@ const SearchBar = ({ onSearch, isLoading }) => {
           </div>
         </div>
         <div className="flex-1 relative">
-          <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 500, marginBottom: '0.5rem', color: 'var(--text-muted)' }}>Location</label>
+          <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 'bold', marginBottom: '0.5rem', color: 'black' }}>Location</label>
           <div className="relative">
-            <MapPin size={20} style={{ position: 'absolute', top: '50%', left: '12px', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+            <MapPin size={20} style={{ position: 'absolute', top: '50%', left: '12px', transform: 'translateY(-50%)', color: 'black' }} />
             <input 
               type="text" 
               placeholder="e.g. Remote, Mumbai" 
@@ -67,7 +66,7 @@ const SearchBar = ({ onSearch, isLoading }) => {
             {isLoading ? 'Searching...' : 'Search Jobs'}
           </button>
           {!isAuthenticated && (
-            <span style={{ fontSize: '0.7rem', color: '#ef4444', textAlign: 'center', width: '100%' }}>
+            <span style={{ fontSize: '0.75rem', color: 'black', textAlign: 'center', width: '100%', fontWeight: 'bold' }}>
               Login is required to view job listings.
             </span>
           )}

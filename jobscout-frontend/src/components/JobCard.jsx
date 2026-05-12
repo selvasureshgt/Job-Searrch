@@ -44,15 +44,15 @@ const JobCard = ({ job, isSavedPage, onRemove }) => {
     <div className="job-card">
       <div className="flex justify-between items-start mb-4">
         <div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: '600', marginBottom: '0.25rem' }}>{job.title}</h3>
-          <p style={{ color: 'var(--text-muted)', fontWeight: '500' }}>{job.company}</p>
+          <h3 style={{ fontSize: '1.25rem', fontWeight: '600', marginBottom: '0.25rem', color: 'black' }}>{job.title}</h3>
+          <p style={{ color: 'black', fontWeight: '500' }}>{job.company}</p>
         </div>
         {!isSavedPage ? (
           <button 
             onClick={handleSave} 
             disabled={saved || isSaving}
             title={saved ? "Saved" : "Save Job"}
-            style={{ background: 'none', color: saved ? 'var(--primary-color)' : 'var(--text-muted)' }}
+            style={{ background: 'none', color: 'black', border: 'none' }}
           >
             {saved ? <BookmarkCheck size={24} /> : <Bookmark size={24} />}
           </button>
@@ -60,14 +60,14 @@ const JobCard = ({ job, isSavedPage, onRemove }) => {
           <button 
             onClick={handleRemove}
             title="Remove Job"
-            style={{ background: 'none', color: '#ef4444' }}
+            style={{ background: 'none', color: 'black', border: 'none' }}
           >
             <BookmarkCheck size={24} />
           </button>
         )}
       </div>
 
-      <div className="flex flex-col gap-2 mb-6" style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
+      <div className="flex flex-col gap-2 mb-6" style={{ fontSize: '0.875rem', color: 'black' }}>
         <div className="flex items-center gap-2">
           <MapPin size={16} /> <span>{job.location || 'Remote'}</span>
         </div>

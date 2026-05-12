@@ -18,8 +18,8 @@ const Navbar = () => {
   const NavLink = ({ to, icon, label }) => (
     <Link 
       to={to} 
-      className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${isActive(to) ? 'bg-indigo-50 text-indigo-600 font-medium' : 'text-slate-600 hover:bg-slate-50 hover:text-indigo-600'}`}
-      style={isActive(to) ? { backgroundColor: '#e0e7ff', color: 'var(--primary-color)' } : { color: 'var(--text-muted)' }}
+      className={`flex items-center gap-2 px-3 py-2 transition-colors ${isActive(to) ? 'font-bold' : ''}`}
+      style={isActive(to) ? { backgroundColor: 'black', color: 'white', border: '2px solid black' } : { color: 'black', border: '2px solid transparent' }}
     >
       {icon}
       <span>{label}</span>
@@ -30,10 +30,10 @@ const Navbar = () => {
     <header className="glass-header">
       <div className="container flex justify-between items-center">
         <Link to={isAuthenticated ? "/dashboard" : "/"} className="flex items-center gap-2">
-          <div style={{ backgroundColor: 'var(--primary-color)', color: 'white', padding: '0.5rem', borderRadius: '8px' }}>
+          <div style={{ backgroundColor: 'black', color: 'white', padding: '0.5rem', border: '2px solid black' }}>
             <Briefcase size={24} />
           </div>
-          <span style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--text-main)' }}>JobScout</span>
+          <span style={{ fontSize: '1.25rem', fontWeight: '700', color: 'black' }}>JobScout</span>
         </Link>
         
         {isAuthenticated ? (
@@ -42,13 +42,12 @@ const Navbar = () => {
               <NavLink to="/dashboard" icon={<Home size={18} />} label="Dashboard" />
               <NavLink to="/search" icon={<Search size={18} />} label="Find Jobs" />
               <NavLink to="/saved" icon={<Bookmark size={18} />} label="Saved Jobs" />
-              <NavLink to="/profile" icon={<User size={18} />} label="Profile" />
             </nav>
 
             <button 
               onClick={handleLogout}
-              className="flex items-center gap-2 text-slate-600 hover:text-red-500 transition-colors"
-              style={{ background: 'none', padding: '0.5rem', color: 'var(--text-muted)' }}
+              className="flex items-center gap-2 transition-colors"
+              style={{ background: 'none', padding: '0.5rem', color: 'black', fontWeight: 'bold' }}
             >
               <LogOut size={18} />
               <span className="hidden md:inline">Logout</span>

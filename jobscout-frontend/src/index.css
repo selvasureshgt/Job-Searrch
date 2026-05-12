@@ -1,16 +1,16 @@
 :root {
-  --primary-color: #6366f1;
-  --primary-hover: #4f46e5;
-  --secondary-color: #10b981;
-  --background: #f8fafc;
+  --primary-color: #000000;
+  --primary-hover: #333333;
+  --secondary-color: #ffffff;
+  --background: #ffffff;
   --surface: #ffffff;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
-  --radius: 12px;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --text-main: #000000;
+  --text-muted: #555555;
+  --border: #000000;
+  --radius: 0px; /* Square edges for simplicity */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
 }
 
 * {
@@ -37,7 +37,7 @@ button {
   cursor: pointer;
   border: none;
   outline: none;
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s;
 }
 
 /* Premium Layout Utilities */
@@ -58,37 +58,35 @@ button {
 
 /* Dynamic UI Components */
 .btn-primary {
-  background-color: var(--primary-color);
+  background-color: #0066ff;
   color: white;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius);
-  font-weight: 500;
-  box-shadow: var(--shadow-md);
+  font-weight: bold;
+  border: 2px solid #0066ff;
 }
 
 .btn-primary:hover {
-  background-color: var(--primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  background-color: #0052cc;
+  border-color: #0052cc;
 }
 
 .btn-secondary {
   background-color: white;
-  color: var(--text-main);
+  color: black;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius);
-  font-weight: 500;
-  border: 1px solid var(--border);
+  font-weight: bold;
+  border: 2px solid black;
 }
 
 .btn-secondary:hover {
-  background-color: #f1f5f9;
+  background-color: #f0f0f0;
 }
 
 .glass-header {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  background: white;
+  border-bottom: 2px solid black;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -105,10 +103,9 @@ button {
 }
 
 .auth-card {
-  background: var(--surface);
+  background: white;
   padding: 2.5rem;
-  border-radius: 16px;
-  box-shadow: var(--shadow-lg);
+  border: 2px solid black;
   width: 100%;
   max-width: 400px;
 }
@@ -116,18 +113,15 @@ button {
 .input-field {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 2px solid black;
   margin-top: 0.5rem;
   margin-bottom: 1rem;
   font-size: 1rem;
-  transition: border-color 0.2s;
 }
 
 .input-field:focus {
-  border-color: var(--primary-color);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  background-color: #f9f9f9;
 }
 
 /* Job Cards Grid */
@@ -139,41 +133,29 @@ button {
 }
 
 .job-card {
-  background: var(--surface);
-  border-radius: var(--radius);
+  background: white;
   padding: 1.5rem;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
-  border: 1px solid var(--border);
+  border: 2px solid black;
   display: flex;
   flex-direction: column;
 }
 
 .job-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--primary-hover);
+  background-color: #fdfdfd;
 }
 
 .badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  background-color: #e0e7ff;
-  color: var(--primary-color);
-  border-radius: 999px;
+  background-color: white;
+  color: black;
+  border: 2px solid black;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: bold;
 }
 
 /* Skeleton Loading */
 .skeleton {
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-  border-radius: 4px;
-}
-
-@keyframes loading {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  background: #e0e0e0;
+  animation: none;
 }

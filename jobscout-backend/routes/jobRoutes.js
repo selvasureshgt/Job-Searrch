@@ -1,6 +1,7 @@
 const express = require('express');
 const axios = require('axios');
 const { protect } = require('../middleware/authMiddleware');
+const prisma = require('../config/db');
 
 const router = express.Router();
 
@@ -50,8 +51,6 @@ router.get('/search', async (req, res, next) => {
 
 router.get('/saved', protect, async (req, res, next) => {
   try {
-    const { PrismaClient } = require('@prisma/client');
-    const prisma = new PrismaClient();
     const savedJobs = await prisma.savedJob.findMany({
       where: { userId: req.user.id },
       orderBy: { savedAt: 'desc' }
@@ -71,8 +70,6 @@ router.get('/saved', protect, async (req, res, next) => {
 
 router.post('/save', protect, async (req, res, next) => {
   try {
-    const { PrismaClient } = require('@prisma/client');
-    const prisma = new PrismaClient();
     const { jobId, title, company, location, applyUrl, url } = req.body;
 
     if (!jobId) {
@@ -106,8 +103,6 @@ router.post('/save', protect, async (req, res, next) => {
 
 router.delete('/saved/:id', protect, async (req, res, next) => {
   try {
-    const { PrismaClient } = require('@prisma/client');
-    const prisma = new PrismaClient();
     const { id } = req.params;
 
     const savedJob = await prisma.savedJob.findFirst({

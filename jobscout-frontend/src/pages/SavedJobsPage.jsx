@@ -31,12 +31,12 @@ const SavedJobsPage = () => {
   return (
     <div className="container" style={{ padding: '3rem 1.5rem' }}>
       <header className="flex items-center gap-3" style={{ marginBottom: '3rem' }}>
-        <div style={{ backgroundColor: '#e0e7ff', padding: '1rem', borderRadius: '12px', color: 'var(--primary-color)' }}>
+        <div style={{ backgroundColor: 'white', padding: '1rem', border: '2px solid black', color: 'black' }}>
           <Bookmark size={32} />
         </div>
         <div>
           <h1 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '0.25rem' }}>Saved Jobs</h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.125rem' }}>
+          <p style={{ color: 'black', fontSize: '1.125rem', fontWeight: '500' }}>
             Keep track of the opportunities you love.
           </p>
         </div>
@@ -45,10 +45,10 @@ const SavedJobsPage = () => {
       {loading ? (
         <Loader count={4} />
       ) : jobs.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '5rem 0', backgroundColor: 'var(--surface)', borderRadius: '16px', boxShadow: 'var(--shadow-sm)', border: '1px solid var(--border)' }}>
-          <Bookmark size={48} color="#cbd5e1" style={{ margin: '0 auto 1rem auto' }} />
-          <h3 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '0.5rem' }}>No saved jobs yet</h3>
-          <p style={{ color: 'var(--text-muted)' }}>Jobs you save will appear here for easy access later.</p>
+        <div style={{ textAlign: 'center', padding: '5rem 0', backgroundColor: 'white', border: '2px solid black' }}>
+          <Bookmark size={48} color="black" style={{ margin: '0 auto 1rem auto' }} />
+          <h3 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'black', marginBottom: '0.5rem' }}>No saved jobs yet</h3>
+          <p style={{ color: 'black', fontWeight: 'bold' }}>Jobs you save will appear here for easy access later.</p>
         </div>
       ) : (
         <div className="jobs-grid">
